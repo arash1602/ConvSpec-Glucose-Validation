@@ -3,6 +3,18 @@
 Reanalysis of the publicly released glucose spectra and SVR pipeline of Yao et al., "Optical convolutional spectrometer",
 Nature Photonics 20, 664-672 (2026), doi:10.1038/s41566-026-01891-6.
 
+## How to cite
+
+If you use this code, the group assignments or the results in this repository, please cite the accompanying Matters Arising:
+
+> Ghamari, M. Glucose prediction accuracy in optical convolutional spectroscopy depends on spectral overlap. Matters Arising on Yao, C. et al., *Nature Photonics* **20**, 664–672 (2026). Submitted to *Nature Photonics* (2026).
+
+Please also cite the original study, whose spectra and preprocessing code this analysis uses:
+
+> Yao, C. et al. Optical convolutional spectrometer. *Nature Photonics* **20**, 664–672 (2026). https://doi.org/10.1038/s41566-026-01891-6
+
+The citation will be updated with the final reference and DOI after publication. GitHub's "Cite this repository" button uses `CITATION.cff`.
+
 ## Inputs (not included)
 Clone https://github.com/GlitterinTechRnD/ConvSpec next to this folder (as ../ConvSpec) and check out commit
 706ac03567cc6897f588cd69a72893eeb8c5218e. Used: Blood_glucose_spectral_datasets_multi_participents.xlsx

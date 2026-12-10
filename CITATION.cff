@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this code, please cite it as below."
+message: "If you use this code, please cite the accompanying Matters Arising (preferred citation below) and the original study by Yao et al."
 title: "ConvSpec-Glucose-Validation: reanalysis of validation design in optical convolutional spectroscopy glucose prediction"
 authors:
   - family-names: Ghamari
@@ -10,3 +10,25 @@ repository-code: "https://github.com/arash1602/ConvSpec-Glucose-Validation"
 license: MIT
 date-released: 2026-12-10
 version: "1.0.0"
+preferred-citation:
+  type: article
+  title: "Glucose prediction accuracy in optical convolutional spectroscopy depends on spectral overlap"
+  authors:
+    - family-names: Ghamari
+      given-names: Mohammad
+      affiliation: "California Polytechnic State University, San Luis Obispo"
+  journal: "Nature Photonics"
+  year: 2026
+  notes: "Matters Arising on Yao, C. et al., Nature Photonics 20, 664-672 (2026). Submitted."
+references:
+  - type: article
+    title: "Optical convolutional spectrometer"
+    authors:
+      - family-names: Yao
+        given-names: C.
+    journal: "Nature Photonics"
+    volume: 20
+    start: 664
+    end: 672
+    year: 2026
+    doi: "10.1038/s41566-026-01891-6"
