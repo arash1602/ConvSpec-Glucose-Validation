@@ -1,0 +1,10 @@
+matched band 0.062-0.164
+matched band: shared designs             pooled -3.0 | spectrum-cluster CI [-4.3,-1.8] (k=492) | value-cluster CI [-5.1,-0.9] (k=103) | per-split 5: est -4.2..-1.7, CI excl 0 in 4/5 (neg 4, pos 0)
+matched band: similarity-grouped         pooled +0.2 | spectrum-cluster CI [-0.4,+0.8] (k=967) | value-cluster CI [-1.0,+1.4] (k=108) | per-split 25: est -1.7..+3.6, CI excl 0 in 1/25 (neg 0, pos 1)
+random: same-value neighbour             pooled -9.9 | spectrum-cluster CI [-11.0,-8.9] (k=770) | value-cluster CI [-12.3,-7.7] (k=108) | per-split 5: est -11.0..-9.4, CI excl 0 in 5/5 (neg 5, pos 0)
+random: different-value neighbour        pooled +1.7 | spectrum-cluster CI [+0.2,+3.1] (k=316) | value-cluster CI [-0.5,+3.6] (k=87) | per-split 5: est +0.1..+2.5, CI excl 0 in 0/5 (neg 0, pos 0)
+random, matched band: same-value         pooled -6.8 | spectrum-cluster CI [-8.4,-5.2] (k=290) | value-cluster CI [-9.3,-4.3] (k=91) | per-split 5: est -7.3..-5.4, CI excl 0 in 5/5 (neg 5, pos 0)
+random, matched band: different-value    pooled +2.1 | spectrum-cluster CI [+0.5,+3.7] (k=251) | value-cluster CI [-0.5,+4.6] (k=73) | per-split 5: est +0.2..+3.3, CI excl 0 in 1/5 (neg 0, pos 1)
+contrast band shared-grouped (value clusters): [-4.8 -1.7]
+contrast random same-different, band (value clusters): [-12.   -5.9]
+spectra appearing in >1 test set within an analysis, e.g. shared band: 0.39

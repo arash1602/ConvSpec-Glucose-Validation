@@ -1,0 +1,19 @@
+Clean-copy reproduction check, 7 December 2026
+Setup: fresh extraction of this archive; fresh clone of GlitterinTechRnD/ConvSpec at 706ac03567cc6897f588cd69a72893eeb8c5218e;
+data file SHA-256 a2d59e0316f201a293340a86591ab7fe806c2698e184385465e760b2f7b94f3e (checked by prepare_data.py); environment as requirements.txt / runtime.txt.
+Each refit was compared with the archived result file for: identical test indices, identical tuned hyperparameters, and maximum absolute
+difference in SVR test predictions (0 = bitwise identical).
+
+make_groups.py: knn1, knn1_corr, knn1_snv_deriv, knn1_pca20, complete_thr95, random_size_matched -> all 6 group files identical
+fig1.py -> fig1_rows.csv identical; nn_distance_ci2.py -> output identical; distribution_check.py -> distribution_check.json identical
+
+Refits (final evaluation runs; each run includes its own 40-trial Optuna tuning):
+res2_published.json              3/3 runs identical (MAE 0.337, 0.347, 0.357 mmol/L)
+res3_random_size_matched.json    5/5 runs identical
+res2_label.json                  5/5 runs identical
+res2_knn1.json                   5/5 runs identical
+res3_knn1_corr.json              5/5 runs identical
+res3_knn1_snv_deriv.json         5/5 runs identical
+res3_knn1_pca20.json             5/5 runs identical
+res3_complete_thr95.json         5/5 runs identical
+Total: 38/38 reported final evaluation runs reproduced identically.
