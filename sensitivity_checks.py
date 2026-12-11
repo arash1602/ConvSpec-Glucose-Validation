@@ -112,3 +112,33 @@ for nm, (runs, g) in t100.items():
     r = np.array([summ(v, g) for v in runs]); out.setdefault("tuning100", {})[nm] = r.tolist()
     print(f"  {nm:28s} SVR {r[:,0].min():.1f}-{r[:,0].max():.1f} | improvement {r[:,1].min():+.1f} to {r[:,1].max():+.1f} | CI>0 {(r[:,2]>0).sum()}/{len(r)}")
 json.dump(out, open("sensitivity_checks.json", "w"), indent=1)
+
+print("\n== 6. Direct bootstrap contrasts (reference-value clusters resampled jointly across the compared groups, 2,000 resamples)")
+# rebuild random-group same/different flags with min-max-free raw-distance neighbours (as in nn_distance_ci2.py)
+SAME = np.zeros(len(Dd), bool); k0 = 0
+for m, (f, fm) in fams.items():
+    for s, v in json.load(open(f)).items():
+        if not s.startswith("seed"): continue
+        te = np.array(v["te"]); tr = np.setdiff1d(np.arange(len(y)), te); nn = tr[Dm[np.ix_(te, tr)].argmin(1)]
+        SAME[k0:k0 + len(te)] = yr[nn] == yr[te]; k0 += len(te)
+RND = np.zeros(len(Dd), bool); k0 = 0
+for m, (f, fm) in fams.items():
+    for s, v in json.load(open(f)).items():
+        if not s.startswith("seed"): continue
+        n_ = len(v["te"]); RND[k0:k0 + n_] = (m == "random_size_matched"); k0 += n_
+def contrast(maskA, wA, maskB, wB, B=2000, seed=0):
+    u = np.unique(Lc[maskA | maskB]); idx = {c: i for i, c in enumerate(u)}
+    ia = np.array([idx[c] for c in Lc[maskA]]); ib = np.array([idx[c] for c in Lc[maskB]])
+    sa = np.bincount(ia, wA * Df[maskA], len(u)); ca = np.bincount(ia, wA, len(u)); sb = np.bincount(ib, wB * Df[maskB], len(u)); cb = np.bincount(ib, wB, len(u))
+    est = sa.sum() / ca.sum() - sb.sum() / cb.sum(); r = np.random.default_rng(seed); bs = []
+    for _ in range(B):
+        k = r.integers(0, len(u), len(u)); bs.append(sa[k].sum() / ca[k].sum() - sb[k].sum() / cb[k].sum())
+    return est, np.percentile(bs, [2.5, 97.5])
+C = {}
+C["band: random (unweighted) - similarity"] = contrast(S, np.ones(S.sum()), Gm, np.ones(Gm.sum()))
+C["band: random (reweighted) - similarity"] = contrast(S, w[S], Gm, np.ones(Gm.sum()))
+C["random: same - different value"] = contrast(RND & SAME, np.ones((RND & SAME).sum()), RND & ~SAME, np.ones((RND & ~SAME).sum()))
+C["random, band: same - different value"] = contrast(RND & SAME & band, np.ones((RND & SAME & band).sum()), RND & ~SAME & band, np.ones((RND & ~SAME & band).sum()))
+for k, (e, ci) in C.items(): print(f"  {k:42s} {e:+.1f} mg/dL (95% CI {ci[0]:+.1f} to {ci[1]:+.1f})")
+out["contrasts"] = {k: [float(e), float(ci[0]), float(ci[1])] for k, (e, ci) in C.items()}
+json.dump(out, open("sensitivity_checks.json", "w"), indent=1)

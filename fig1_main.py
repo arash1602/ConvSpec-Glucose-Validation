@@ -50,7 +50,7 @@ for ci in range(4):
     elif ci == 2: b.text(ci, 5, "0%\n(by design)", ha="center", fontsize=6.6, color=c_)
     else: b.text(ci, s[:, 7].max() + 4, f"{s[:,7].min():.0f}–{s[:,7].max():.0f}%", ha="center", fontsize=7.2, color=c_)
 p0 = R[R[:, 1] == 0][:, 8].mean()
-b.annotate(f"Copying its value:\nMAE {p0:.1f} mg/dL", xy=(0.33, 95), xytext=(1.45, 106), fontsize=7.6, fontweight="bold", color=BLUE, va="center",
+b.annotate(f"Copying its value:\nMAE {p0:.2f} mg/dL", xy=(0.33, 95), xytext=(1.45, 106), fontsize=7.6, fontweight="bold", color=BLUE, va="center",
            arrowprops=dict(arrowstyle="-", color=BLUE, lw=0.6))
 b.set_xticks(range(4)); b.set_xticklabels(CN, fontsize=6.6); b.set_ylim(0, 118); b.set_yticks([0, 25, 50, 75, 100])
 b.set_ylabel("Nearest training spectrum has\nthe same reference value (%)", fontsize=6.6)
@@ -66,7 +66,7 @@ for bi in range(nb):
     d.errorbar(s[:, 4], yy, xerr=[s[:, 4] - s[:, 5], s[:, 6] - s[:, 4]], fmt="o", ms=2.6, color=c_, elinewidth=1.0, capsize=0)
     d.text(16.6, yb[bi] + gap(bi), f"{int((s[:,5]>0).sum())}/{len(s)}", color=c_, fontsize=7.2, fontweight="bold", va="center")
 ticks = [yb[bi] + gap(bi) for bi in range(nb)]
-c.set_yticks(ticks); c.set_yticklabels([bd[0] for bd in bands], fontsize=6.7); c.set_ylim(min(ticks) - 0.6, max(ticks) + 0.6)
+c.set_yticks(ticks); c.set_yticklabels([bd[0] for bd in bands], fontsize=6.7); c.set_ylim(min(ticks) - 0.6, max(ticks) + 1.0)
 for t in c.get_yticklabels()[3:]: t.set_color("0.15")
 import matplotlib.transforms as mtr
 c.text(-0.02, (ticks[2] + ticks[3]) / 2 - 0.12, "Spectral-similarity grouping:", transform=mtr.blended_transform_factory(c.transAxes, c.transData), ha="right", va="top", fontsize=6.6, color=AMB, style="italic")
@@ -74,7 +74,7 @@ for ax in (c, d):
     ax.axhline((ticks[2] + ticks[3]) / 2, color="0.75", lw=0.6)
     for k in range(3, 7): ax.axhline((ticks[k] + ticks[k + 1]) / 2, color="0.92", lw=0.5)
 c.set_xlim(0, 26); c.set_xlabel("Test MAE (mg/dL)", fontsize=7.2); c.legend(frameon=False, fontsize=6.4, loc="upper right", bbox_to_anchor=(1.02, 1.07), ncol=2, handletextpad=0.2, columnspacing=0.8)
-d.axvline(0, color="k", lw=1.0); d.set_xlim(-16, 16); plt.setp(d.get_yticklabels(), visible=False); d.tick_params(axis="y", length=0)
+d.text(16.6, max(ticks) + 0.75, "CI > 0", color="0.25", fontsize=6.8, fontweight="bold", va="center"); d.axvline(0, color="k", lw=1.0); d.set_xlim(-16, 16); plt.setp(d.get_yticklabels(), visible=False); d.tick_params(axis="y", length=0)
 
 d.set_xlabel("Training-mean MAE minus SVR MAE (mg/dL)\n← baseline better      SVR better →", fontsize=7.2)
 for ax in (b, c, d): [ax.spines[s].set_visible(False) for s in ("top", "right")]; ax.tick_params(labelsize=6.6, width=0.6, length=2.5)
