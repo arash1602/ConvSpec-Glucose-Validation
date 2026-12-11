@@ -4,7 +4,7 @@ import os as _os; _os.chdir(_os.path.join(_os.path.dirname(_os.path.abspath(__fi
 import json, numpy as np, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7.5, "pdf.fonttype": 42, "axes.linewidth": 0.7})
 y = np.load("../y.npy").astype(np.float32); mg = 18.02; lab = np.unique(np.round(y, 3), return_inverse=True)[1]; L = lambda k: np.load(f"../groups/grp_{k}.npy")
-BLUE, AMB, GRY = "#1f5fa8", "#c0582b", "0.45"
+BLUE, AMB, GRY = "#1f5fa8", "#c0582b", "0.25"
 # bands in display order (top to bottom), category index for colour/panel b
 bands = [("Released-code SPXY split", "res2_published.json", lab, 0), ("Size-matched random groups", "res3_random_size_matched.json", L("random_size_matched"), 1),
          ("Reference-value groups", "res2_label.json", lab, 2), ("Euclidean NN graph", "res2_knn1.json", L("knn1"), 3),
@@ -50,7 +50,7 @@ for ci in range(4):
     elif ci == 2: b.text(ci, 5, "0%\n(by design)", ha="center", fontsize=6.6, color=c_)
     else: b.text(ci, s[:, 7].max() + 4, f"{s[:,7].min():.0f}–{s[:,7].max():.0f}%", ha="center", fontsize=7.2, color=c_)
 p0 = R[R[:, 1] == 0][:, 8].mean()
-b.annotate(f"Copying its value:\nMAE {p0:.1f} mg/dL", xy=(0.33, 95), xytext=(1.55, 106), fontsize=6.8, color=BLUE, va="center",
+b.annotate(f"Copying its value:\nMAE {p0:.1f} mg/dL", xy=(0.33, 95), xytext=(1.45, 106), fontsize=7.6, fontweight="bold", color=BLUE, va="center",
            arrowprops=dict(arrowstyle="-", color=BLUE, lw=0.6))
 b.set_xticks(range(4)); b.set_xticklabels(CN, fontsize=6.6); b.set_ylim(0, 118); b.set_yticks([0, 25, 50, 75, 100])
 b.set_ylabel("Nearest training spectrum has\nthe same reference value (%)", fontsize=6.6)
@@ -61,7 +61,7 @@ gap = lambda bi: 0.0 if bi < 3 else -0.8
 for bi in range(nb):
     s = R[R[:, 0] == bi]; ci = int(s[0, 1]); c_ = col(ci); yy = yb[bi] + gap(bi) + np.linspace(-0.3, 0.3, len(s)) * (1 if len(s) > 3 else 0.6)
     for sv, mv, y0 in zip(s[:, 2], s[:, 3], yy): c.plot([sv, mv], [y0, y0], color="0.8", lw=0.6, zorder=1)
-    c.scatter(s[:, 3], yy, marker="D", s=11, facecolor="white", edgecolor=GRY, lw=0.8, zorder=2, label="Training-mean baseline" if bi == 0 else None)
+    c.scatter(s[:, 3], yy, marker="D", s=13, facecolor="white", edgecolor=GRY, lw=1.0, zorder=2, label="Training-mean baseline" if bi == 0 else None)
     c.scatter(s[:, 2], yy, marker="o", s=11, color=c_, zorder=3, label="SVR" if bi == 0 else None)
     d.errorbar(s[:, 4], yy, xerr=[s[:, 4] - s[:, 5], s[:, 6] - s[:, 4]], fmt="o", ms=2.6, color=c_, elinewidth=1.0, capsize=0)
     d.text(16.6, yb[bi] + gap(bi), f"{int((s[:,5]>0).sum())}/{len(s)}", color=c_, fontsize=7.2, fontweight="bold", va="center")

@@ -26,7 +26,7 @@ for i, (nm, v, c) in enumerate(rows):
     ax.errorbar(v[0], yy, xerr=[[v[0] - v[1]], [v[2] - v[0]]], fmt="o", ms=4, color=c, elinewidth=1.1, capsize=2)
     ax.text(14.5, yy, f"{v[0]:+.1f} ({v[1]:+.1f} to {v[2]:+.1f})".replace("-", "\u2212"), va="center", fontsize=6.8); yt.append(yy); yl.append(nm)
 ax.set_yticks(yt); ax.set_yticklabels(yl, fontsize=7); ax.axvline(0, color="k", lw=0.9); ax.set_xlim(-6, 14); ax.set_xticks([-5, 0, 5, 10]); ax.set_ylim(-0.6, n - 0.4)
-ax.set_xlabel("Training-mean MAE minus SVR MAE (mg/dL; pooled, 95% CI)\n← baseline better      SVR better →")
+ax.set_xlabel("Training-mean MAE minus SVR MAE (mg/dL; pooled, 95% CI)\n← baseline better      SVR better →", fontsize=8.2); ax.tick_params(labelsize=8)
 [ax.spines[s].set_visible(False) for s in ("top", "right")]
 fig.savefig("SFig1.pdf"); fig.savefig("SFig1.png", dpi=400)
 for nm, v, c in rows: print(nm, v)
